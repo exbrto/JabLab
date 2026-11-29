@@ -7,8 +7,8 @@ Array.from(sessionNotes).forEach(function(element) {
         const id = this.dataset.editSaveId
         const notes = document.getElementById(`notes-${id}`).value
         console.log('id:', id, 'notes:', notes)
-        fetch(`/sessions/${id}`, { // the name in fetch has to match with the server, but with Express we dont need
-          method: 'put',            // to add the slash
+        fetch(`/sessions/${id}`, { 
+          method: 'put',            
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({notes})
         })
@@ -25,8 +25,8 @@ Array.from(sessionNotes).forEach(function(element) {
 Array.from(trashy).forEach(function(element) {
       element.addEventListener('click', function(){
         const id = this.dataset.trashId
-        fetch(`/sessions/${id}`, { // the name in fetch has to match with the server, but with Express we dont need
-          method: 'delete',            // to add the slash
+        fetch(`/sessions/${id}`, { 
+          method: 'delete',            
         })
         .then(response => {
           if (response.ok) return response.json()

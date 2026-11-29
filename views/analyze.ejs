@@ -1,0 +1,16 @@
+<%- include('partials/header') -%>
+
+<section>
+    <label for="trainingVideo">Choose a training video</label>
+    <p id="status">Loading...</p>
+    <input type="file" id="trainingVideo" accept="video/*" disabled> <!-- This accept attribute's value only also for a video file to be chosen -->
+    
+    <div class="videoDiv">
+        <video src="" id="videoPlayer" controls playsinline></video> <!-- playsinline keep the video from opening fullscreen -->
+        <canvas id="skeleton"></canvas>
+    </div>
+
+</section>
+
+<script type="module" src="/js/analyze.js"></script>
+<%- include('partials/footer') -%>

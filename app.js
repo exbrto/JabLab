@@ -113,6 +113,10 @@ app.get('/dashboard', isLoggedIn, async (req, res, next) => {
     }
 })
 
+app.get('/analyze', isLoggedIn, (req, res, next) => {
+    res.render('analyze')
+})
+
 // Returns all of the users sessions from newest to oldest, and sends them to the history.ejs
 app.get('/history', isLoggedIn, async (req, res, next) => {          
     
