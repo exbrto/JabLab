@@ -1,8 +1,7 @@
 // downloads mediapipe
 import {FilesetResolver, PoseLandmarker, DrawingUtils} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.2/vision_bundle.mjs"
 
-//
-import {skellyDots, guardCheck, punchesTracker, updatePunches, updateGuard, sessionScore} from './strikes.js'
+import {skellyDots, humansOnly, guardCheck, punchesTracker, updatePunches, updateKicks, updateGuard, sessionScore} from './strikes.js'
 
 // takes the file input and video from analyze.ejs
 const trainingVideo = document.getElementById('trainingVideo')
@@ -26,7 +25,9 @@ const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
         delegate: "GPU"
     },
     runningMode: "VIDEO",
-    numPoses: 1
+    numPoses: 1,
+    minPoseDetectionConfidence: 0.7,    //
+    minPosePresenceConfidence: 0.7  //
 })
 
 // message appears for the user once the model is ready
@@ -47,7 +48,7 @@ trainingVideo.addEventListener('change', () => {
 
 })
 
-const STEP = 1 / 20          // analyze 30 frames per second of video
+const STEP = 1 / 20     // analyzes 20 fps
 let analyzedFrames = []      // saved points for each frame
 let frameTimestamp = 0       // always-increasing timestamp for MediaPipe
 let replayStarted = false
@@ -94,9 +95,13 @@ async function analyzeVideo() {
             let guardUp = null
             if (landmarks) {
                 const dots = skellyDots(landmarks, skelly.width, skelly.height)
-                const armsExtended = updatePunches(punchTracker, dots)
-                guardUp = guardCheck(dots, armsExtended)
-                updateGuard(punchTracker, guardUp) // counts when guard drops
+                if (humansOnly(dots)) {
+                    const kicking = updateKicks(punchTracker, dots)
+                    const armsExtended = updatePunches(punchTracker, dots, kicking)
+                    //
+                    guardUp = kicking ? null : guardCheck(dots, armsExtended)
+                    updateGuard(punchTracker, guardUp) // counts when guard drops
+                }
             }
 
             //
@@ -110,7 +115,7 @@ async function analyzeVideo() {
         const first = analyzedFrames[0]
         drawPose(first?.landmarks || null, first?.guardUp ?? null)  //
         const sessionStats = sessionScore(punchTracker)
-        status.textContent = `Punches: ${sessionStats.punches} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake}`
+        status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake}`
 
         if (!replayStarted) {
             replayStarted = true
@@ -135,7 +140,7 @@ function replayLoop(_now, metadata) {
 
 }
 
-// when a new video loads: size the canvas, then analyze it
+// when a new video loads, size the canvas, then analyze it
 videoPlayer.addEventListener('loadedmetadata', () => {
     skelly.width = videoPlayer.videoWidth
     skelly.height = videoPlayer.videoHeight
