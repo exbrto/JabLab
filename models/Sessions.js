@@ -4,10 +4,10 @@ const sessionsSchema =  new mongoose.Schema({
     userId: {type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true}, // ref: User points to the User.js model
     date: {type: Date, required: true},
     duration: {type: Number, required: true},
-    jab: {type: Number, default: 0},
-    cross: {type: Number, default: 0},
+    punches: {type: Number, default: 0},
     kicks: {type: Number, default: 0},
-    knees: {type: Number, default: 0},
+    guardDrops: {type: Number, default: 0},
+    slowReturn: {type: Number, default: 0},
     ringIQ: {type: Number, required: true},
     mistakes:{type: String, required: true},
     notes: {type: String, default: ''}  // Users own notes for a training session

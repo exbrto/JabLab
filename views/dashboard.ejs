@@ -31,9 +31,9 @@
 
     <% for (let i = 0; i < recentSessions.length; i++) { %>
         <div class="recentCard">
-            <p><%= recentSessions[i].date.toLocaleDateString('en-US', {timeZone: 'UTC'}) %></p>
+            <p><%= recentSessions[i].date.toLocaleDateString('en-US', {timeZone: 'America/New_York'}) %></p>
             <p>RingIQ: <%= recentSessions[i].ringIQ %></p>
-            <p>Strikes: <%= recentSessions[i].jab + recentSessions[i].cross + recentSessions[i].kicks + recentSessions[i].knees %></p>
+            <p>Strikes: <%= recentSessions[i].punches + recentSessions[i].kicks %></p>
         </div>
     <% } %>
 

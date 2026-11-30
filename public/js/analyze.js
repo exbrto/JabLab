@@ -26,8 +26,8 @@ const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
     },
     runningMode: "VIDEO",
     numPoses: 1,
-    minPoseDetectionConfidence: 0.7,    //
-    minPosePresenceConfidence: 0.7  //
+    minPoseDetectionConfidence: 0.7,    // how sure it has to be to track a person, default is 0.5
+    minPosePresenceConfidence: 0.7  // how sure it has to stay that a person is still in frame
 })
 
 // message appears for the user once the model is ready
@@ -91,7 +91,6 @@ async function analyzeVideo() {
 
             const landmarks = results.landmarks[0] || null
             
-            //
             let guardUp = null
             if (landmarks) {
                 const dots = skellyDots(landmarks, skelly.width, skelly.height)
@@ -104,7 +103,6 @@ async function analyzeVideo() {
                 }
             }
 
-            //
             analyzedFrames.push({landmarks, guardUp})
             drawPose(landmarks, guardUp)    //
 
@@ -116,6 +114,25 @@ async function analyzeVideo() {
         drawPose(first?.landmarks || null, first?.guardUp ?? null)  //
         const sessionStats = sessionScore(punchTracker)
         status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake}`
+
+        // saves this sessions results to users history
+        const response = await fetch('/sessions', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                date: new Date(),
+                duration: Math.round(duration),
+                punches: sessionStats.punches,
+                kicks: sessionStats.kicks,
+                guardDrops: sessionStats.guardDrops,
+                slowReturn: sessionStats.slowReturn,
+                ringIQ: sessionStats.ringIQ,
+                mistakes: sessionStats.topMistake
+            })
+        })
+
+        if (response.ok) status.textContent += ' | Session has been saved to your history'
+        else status.textContent += ' | Sorry, this session was unable to be saved'
 
         if (!replayStarted) {
             replayStarted = true

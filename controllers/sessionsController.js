@@ -3,16 +3,16 @@ import Sessions from '../models/Sessions.js'        // imports the model from Wo
 export async function postSession(req, res, next) {       // this function runs when the form is submitted (the POST request)
                                                             // next passes errors to express 
     try {
-        const { date, duration, jab, cross, kicks, knees, ringIQ, mistakes, notes } = req.body    // pulls each field out and req.body holds the form data
+        const { date, duration, punches, kicks, guardDrops, slowReturn, ringIQ, mistakes, notes } = req.body    // pulls each field out and req.body holds the form data
                                                                                                                             // like a selection is held in req.body.sessionType
         const newSession = await Sessions.create({     // creates a new wokrout in the database, await means mongoose checks every
             userId: req.user._id,
             date,                                       // value first to make sure something that isnt allowd is wasnt entered, then   
             duration,                                // it an erorr will occur and itll jump to catch.
-            jab, 
-            cross, 
+            punches,
             kicks,
-            knees,
+            guardDrops,
+            slowReturn,
             ringIQ,
             mistakes,
             notes
@@ -21,6 +21,7 @@ export async function postSession(req, res, next) {       // this function runs 
         //    success: true,
         //    msg: 'Medication list has been created',
         //    newWorkouts
+        if (req.is('application/json')) return res.status(201).json({success: true, newSession})
         res.redirect('/history')       
     
 }   catch(error) {   // if the save attempt fails then an error is thrown.

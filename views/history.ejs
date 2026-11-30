@@ -2,7 +2,7 @@
     
     <section class="historySection">
         <h2>Session History</h2>
-        <form action="/sessions" method="POST">
+        <!-- <form action="/sessions" method="POST">
             <input type="date" name="date" required>
             <input type="number" name="duration" placeholder="Round Length" required>
             <input type="number" name="jab" placeholder="Jabs" value="0" min="0" required>
@@ -18,16 +18,16 @@
             </select>
             <textarea name="notes" placeholder="Notes"></textarea>
             <button type="submit">Save session</button>
-        </form>
+        </form> -->
     </section>
 
     <% for (let i = 0; i < sessions.length; i++) { %>
     <section class="sessionCards">
-        <h3><%= sessions[i].date.toLocaleDateString('en-US', {timeZone: 'UTC'}) %></h3>
+        <h3><%= sessions[i].date.toLocaleDateString('en-US', {timeZone: 'America/New_York'}) %></h3>
         <p>RingIQ: <%= sessions[i].ringIQ %></p>
-        <p>Jab <%= sessions[i].jab %> Cross <%= sessions[i].cross %> Kicks <%= sessions[i].kicks %> Knees <%= sessions[i].knees %></p>
-        <p>Session Duration</p>
-        <p>Top mistake:</p>
+        <p>Punches <%= sessions[i].punches %> Kicks <%= sessions[i].kicks %></p>
+        <p>Session Duration <%= sessions[i].duration %>s</p>
+        <p>Top mistake <%= sessions[i].mistakes %></p>
 
         <input type="text" id="notes-<%= sessions[i]._id %>" value="<%= sessions[i].notes %>">
         <button type="button" class="editSave" data-edit-save-id="<%= sessions[i]._id %>">Save Notes</button>
