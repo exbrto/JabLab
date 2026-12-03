@@ -16,7 +16,6 @@
         </section>
         <section>
             <a href="" class="topLinks">Features</a>
-            <a href="" class="topLinks">Demo</a>
             <a href="" class="topLinks">About</a>
         </section>
         <section>
@@ -30,16 +29,17 @@
             <h1>Train sharper <br>
                 Strike smarter
             </h1>
-            <p>We use machine-learning to track your movement,<br>
-                analyze your technique in either boxing, kickboxing, and muay thai.<br>
+            <p>JabLab uses machine-learning to track your movement,<br>
+                analyze your technique in either boxing, kickboxing, or muay thai.<br>
                 While also keeping track of your repetitions and grading your<br>
                 progress over time. It's like having a coach with you even when<br>
                 you're the only one in the gym.
             </p>
-            <a href="">Upload your session</a><a href="">See how it works</a>
+            <a href="/signup">Upload your session</a>
         </section>
         <section>
-            <div class="mainImg">MEDIA</div>
+            <!-- <div class="mainImg">MEDIA</div> -->
+             <%- include('partials/analyzer', {save: false}) %>
         </section>
     </main>
     <!-- NEW SECTION -->
@@ -49,10 +49,10 @@
                 <div class="svg">MEDIA</div>
             </section>
             <section>
-                <h4>Real-time technique feedback</h4>
+                <h4>Technique Feedback</h4>
                 <p>Machine learning AI analyzes your<br>
-                    form and gives instant coaching<br>
-                    cues to help you improve.
+                    technique and gives you feedback<br>
+                    on your top mistake.
                 </p>
             </section>
         </section>
@@ -62,9 +62,9 @@
             </section>
             <section>
                 <h4>Every strike counted</h4>
-                <p>With strike detection, RingIQ<br>
-                    tracks your jabs, crosses,<br>
-                    hooks, knees, and kicks.
+                <p>With strike detection, JabLab<br>
+                    tracks how many strikes<br>
+                    you've thrown.
                 </p>
             </section>
         </section>
@@ -112,15 +112,16 @@
                 <h4>Kickboxing</h4>
                 <p>Build speed and technique</p>
             </section>
-            <section>
-                <div class="bottom"></div>
-            </section>
-            <section>
-                <div class="bottom"></div>
-            </section>
-            <section>
-                <div class="bottom"></div>
-            </section>
+        </section>
+        <section>
+            <div class="bottom"></div>
+        </section>
+        <section>
+            <div class="bottom"></div>
+        </section>
+        <section>
+            <div class="bottom"></div>
+        </section>
      </section>
 </body>
 </html>

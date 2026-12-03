@@ -87,10 +87,10 @@ app.get('/dashboard', isLoggedIn, async (req, res, next) => {
         // ringIQ average (adds all session scores and divides by the total, then rounded to the nearest integer)
         // the ternary operator prevetns dividing by 0 which would cause undefined
         const ringIQ = totalSessions ? Math.round(sessions.reduce((acc, session) => acc + session.ringIQ, 0) / totalSessions) : 0
-                                    // starting at 0 acc each sessions score then divide by the total amount of sessions, if there are no sessions then return 0
+        // starting at 0 acc each sessions score then divide by the total amount of sessions, if there are no sessions then return 0
 
         // Days Trained inside of Set gets rid any duplicates, streak shouldn't count same day sessions 
-        const daysTrained = new Set(sessions.map(session => session.date.toISOString().slice(0, 10)))
+        const daysTrained = new Set(sessions.map(session => session.date.toLocaleDateString('en-CA', {timeZone: 'America/New_York'})))
         const currentDay = new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'})
         const days = new Date(currentDay)
 

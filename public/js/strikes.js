@@ -41,7 +41,7 @@ export function skellyDots(landmarks, width, height) {
     
 }
 
-const minVisibility = 0.25  // mediapipe ignores anything below minVisibility, so it isn't just guessing
+const minVisibility = 0.25
 const chestLine = 0.45  // the guard line is at 45% of torso's length below shoulders
 
 // shoulderMid is starting point for chest line, hipMid is reference for the kick height
@@ -80,8 +80,8 @@ export function guardCheck(dots, armsExtended) {
     const checkLeft = !armsExtended.left
     const checkRight = !armsExtended.right
 
-    // returns null when it can't tell if a punch is being thrown
-    // so movements other than a punch don't count as a punch
+    // returns null when hand is too hard to see
+    // so somethign blurry doesn't count as the guard dropping
     if (checkLeft && leftWrist.visibility < minVisibility) return null
     if (checkRight && rightWrist.visibility < minVisibility) return null
 
@@ -99,7 +99,7 @@ export function guardCheck(dots, armsExtended) {
 //
 const punch = 145   // punching arm must go past 145 degrees to count as a punch
 const guard = 110   // then bend back below 110 deg before counting again
-const punchReturned = 10 // punch has 10 fps to get back to chestline before it counts as a slow punch
+const punchReturned = 10 // punch has 10 fframes to get back to chestline before it counts as a slow punch
 const frameGlitch = 3   // if guard is down 3 frames in a row count it, if less count it as a mistake from mediapipe
 
 // each new video starts at 0
@@ -121,7 +121,6 @@ export function punchesTracker() {
     }
 }
 
-// counts punches and grades whether each hand returns to the guard in time
 export function updatePunches(tracker, dots, kicking) {
     const chestLevelY = chestLevel(dots)
 
@@ -141,7 +140,7 @@ export function updatePunches(tracker, dots, kicking) {
 
         // if all four are true, then a punch will count. the arm was in guard
         // while a kick is happening, arm swinging won't be counted as a punch
-        // arm is straight, and its straight along the y-axis not x-axis
+        // arms reaches out more than hanging down
         if (hand.state === 'in' && !kicking && elbowAngle > punch && armOut > armDown) {
             hand.state = 'out'
             tracker.punches++
@@ -166,15 +165,14 @@ export function updatePunches(tracker, dots, kicking) {
     return {left: tracker.left.state === 'out', right: tracker.right.state === 'out'}
 
 }
-
-// 
+ 
 const kickHeight = 0.6  // kick counts when the ankle comes within 60% torsos length below the hip
 const kickDown = 1.0    // kick ends when both ankles drop below the length of the torso
 const straightKick = 120    // knee angle over 120 deg to count as a kick
 const kickSettle = 6    // wait 6 frames after counting a kick before counting again, so kicks don't count twice
 
  
-// counts kicks and returns true while a kick is happening
+// counts kciks
 export function updateKicks(tracker, dots) {
     const {hipMid, torsoLength} = torso(dots)
 
@@ -183,8 +181,8 @@ export function updateKicks(tracker, dots) {
         {hip: dots.rightHip, knee: dots.rightKnee, ankle: dots.rightAnkle}
     ]
 
-    let legRaised = false   // starts false and becomes true if either leg is high enough and straight
-    let legsDown = true     // starts true and becomes false if either ankle is still up
+    let legRaised = false   // becomes true if either leg is high enough and straight
+    let legsDown = true     // becomes false if either ankle is still up
 
     for (const leg of legs) {
         if (leg.ankle.visibility < minVisibility) continue  //
@@ -221,7 +219,6 @@ export function updateKicks(tracker, dots) {
     return false
 }
 
-// tracks the frames with guard-up and counts the frames with the guard dropped
 export function updateGuard(tracker, guardUp) {
     // frame without reliable data aren't counted
     if (guardUp === null) return
@@ -244,13 +241,12 @@ export function sessionScore(tracker) {
     const returnGraded = tracker.returnedToGuard + tracker.slowReturn
     // percentage of punches that returnf to guard
     const returnScore = returnGraded ? tracker.returnedToGuard / returnGraded : 1
-    // fraction of checked frames where the guard was up
+
     const guardScore = tracker.guardCheckedFrames ? tracker.guardUpFrames / tracker.guardCheckedFrames : 1
 
     // average og guard and return scores, as a 0-100 score
     const ringIQ = Math.round((guardScore * 0.5 + returnScore * 0.5) * 100)
 
-    // each mistake and how many times it happened
     const mistakes = {
         'guard dropped': tracker.guardDrops,
         'slow return to guard': tracker.slowReturn
@@ -260,7 +256,6 @@ export function sessionScore(tracker) {
     let topMistake = 'none'
     let most = 0
 
-    // finds the mistakes that happened the most, on a tie the first one wins
     for (const [name, count] of Object.entries(mistakes)) {
         if (count > most) {
             most = count

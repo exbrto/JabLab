@@ -17,14 +17,11 @@ export async function postSession(req, res, next) {       // this function runs 
             mistakes,
             notes
     })
-        // res.status(201).json({          // use to test and see fi a workout is savedin the databse
-        //    success: true,
-        //    msg: 'Medication list has been created',
-        //    newWorkouts
         if (req.is('application/json')) return res.status(201).json({success: true, newSession})
         res.redirect('/history')       
     
-}   catch(error) {   // if the save attempt fails then an error is thrown.
+    }
+        catch(error) {   // if the save attempt fails then an error is thrown.
         next(error)
     }
     
@@ -59,13 +56,13 @@ export async function deleteSession(req, res, next) {
     try {
         const {id} = req.params
 
-        const deleteThisShi = await Sessions.findByIdAndDelete(
+        const deleteThisSession = await Sessions.findByIdAndDelete(
         {_id: id, userId: req.user._id})
 
         res.status(200).json({
             success: true,
             msg: 'Session has been deleted',
-            deleteThisShi
+            deleteThisSession
         })
 }   catch(error) {
         next(error)

@@ -12,6 +12,8 @@ const skelly = document.getElementById('skeleton')
 const ctx = skelly.getContext('2d')
 
 const status = document.getElementById('status')
+const sampleVideo = document.getElementById('sampleVideo')
+const saveVideoAnalyzation = document.querySelector('.analyzer').dataset.save === 'true'
 
 // loads mediapipe engine
 const vision = await FilesetResolver.forVisionTasks(
@@ -31,14 +33,15 @@ const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
 })
 
 // message appears for the user once the model is ready
-status.textContent = 'Choose your training video'
-trainingVideo.disabled = false
+status.textContent = trainingVideo ? 'Choose your training video' : 'Try it out with the sample video below'
+
+if (trainingVideo) trainingVideo.disabled = false
+sampleVideo.disabled = false
 
 const drawingUtils = new DrawingUtils(ctx)
 
-
 // run whenever the user slects a video
-trainingVideo.addEventListener('change', () => {
+if (trainingVideo) {trainingVideo.addEventListener('change', () => {
 
     const file = trainingVideo.files[0] // only selects the first file
     if (!file) return   // if no file is selected, it doesn't run
@@ -47,13 +50,17 @@ trainingVideo.addEventListener('change', () => {
     videoPlayer.src = videoURL  // video src plays from the temp url createed above
 
 })
+}
+
+sampleVideo.addEventListener('click', () => {
+    videoPlayer.src = '/videos/sampleVideo.mp4'
+})
 
 const STEP = 1 / 20     // analyzes 20 fps
-let analyzedFrames = []      // saved points for each frame
-let frameTimestamp = 0       // always-increasing timestamp for MediaPipe
+let analyzedFrames = []     // saved points for each frame
+let frameTimestamp = 0
 let replayStarted = false
 
-// draws one frame's points (or clears the canvas if no person was found)
 function drawPose(landmarks, guardUp) {
     ctx.clearRect(0, 0, skelly.width, skelly.height)
     if (!landmarks) return
@@ -65,7 +72,6 @@ function drawPose(landmarks, guardUp) {
 
 }
 
-// moves the video to a time, and waits until that frame is ready
 function seekTo(time) {
     return new Promise(resolve => {
         videoPlayer.addEventListener('seeked', resolve, { once: true })
@@ -73,11 +79,13 @@ function seekTo(time) {
     })
 }
 
-// go through the video frame by frame and save the points
+// goes through the video frame by frame and saves the dots
 async function analyzeVideo() {
     analyzedFrames = []
     videoPlayer.pause()
     videoPlayer.controls = false
+    sampleVideo.disabled = true
+    if (trainingVideo) trainingVideo.disabled = true
 
     try {
         const duration = videoPlayer.duration
@@ -97,58 +105,58 @@ async function analyzeVideo() {
                 if (humansOnly(dots)) {
                     const kicking = updateKicks(punchTracker, dots)
                     const armsExtended = updatePunches(punchTracker, dots, kicking)
-                    //
+                    
                     guardUp = kicking ? null : guardCheck(dots, armsExtended)
                     updateGuard(punchTracker, guardUp) // counts when guard drops
                 }
             }
 
             analyzedFrames.push({landmarks, guardUp})
-            drawPose(landmarks, guardUp)    //
+            drawPose(landmarks, guardUp)
 
-            status.textContent = `Analyzing… ${Math.round((i * STEP / duration) * 100)}%`
+            status.textContent = `Analyzing... ${Math.round((i * STEP / duration) * 100)}%`
         }
 
         await seekTo(0)
         const first = analyzedFrames[0]
-        drawPose(first?.landmarks || null, first?.guardUp ?? null)  //
+        drawPose(first?.landmarks || null, first?.guardUp ?? null)
         const sessionStats = sessionScore(punchTracker)
         status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake}`
 
-        // saves this sessions results to users history
-        const response = await fetch('/sessions', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({
-                date: new Date(),
-                duration: Math.round(duration),
-                punches: sessionStats.punches,
-                kicks: sessionStats.kicks,
-                guardDrops: sessionStats.guardDrops,
-                slowReturn: sessionStats.slowReturn,
-                ringIQ: sessionStats.ringIQ,
-                mistakes: sessionStats.topMistake
+        if (saveVideoAnalyzation) {
+            // saves this sessions results to users history
+            const response = await fetch('/sessions', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    date: new Date(),
+                    duration: Math.round(duration),
+                    punches: sessionStats.punches,
+                    kicks: sessionStats.kicks,
+                    guardDrops: sessionStats.guardDrops,
+                    slowReturn: sessionStats.slowReturn,
+                    ringIQ: sessionStats.ringIQ,
+                    mistakes: sessionStats.topMistake
+                })
             })
-        })
 
-        if (response.ok) status.textContent += ' | Session has been saved to your history'
-        else status.textContent += ' | Sorry, this session was unable to be saved'
-
+            if (response.ok) status.textContent += ' | Session has been saved to your history'
+            else status.textContent += ' | Sorry, this session was unable to be saved'
+        }
         if (!replayStarted) {
             replayStarted = true
             videoPlayer.requestVideoFrameCallback(replayLoop)
         }
     } catch (error) {
-        // if anything fails, show the real error in the console and tell the user
         console.error('Analysis failed:', error)
         status.textContent = 'Something went wrong while analyzing. Try another video.'
     } finally {
-        // always bring the controls back, even after an error
         videoPlayer.controls = true
+        sampleVideo.disabled = false
+        if (trainingVideo) trainingVideo.disabled = false
     }
 }
 
-// during playback, draw the saved points for the frame on screen
 function replayLoop(_now, metadata) {
     const index = Math.round(metadata.mediaTime / STEP)
     const frame = analyzedFrames[index]
@@ -157,7 +165,6 @@ function replayLoop(_now, metadata) {
 
 }
 
-// when a new video loads, size the canvas, then analyze it
 videoPlayer.addEventListener('loadedmetadata', () => {
     skelly.width = videoPlayer.videoWidth
     skelly.height = videoPlayer.videoHeight
