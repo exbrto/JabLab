@@ -6,6 +6,8 @@ import sessionRoutes from './routes/sessionRoutes.js'
 
 import Sessions from './models/Sessions.js'
 
+import routines, {weeklyRoutines} from './public/js/weeklyTraining.js'
+
 import session from 'express-session'   // gives browsers a login cookie
 
 import passport from 'passport'     // for logins and signups
@@ -111,6 +113,28 @@ app.get('/dashboard', isLoggedIn, async (req, res, next) => {
         console.log('Failed to add to dashboard', error)
         next(error)
     }
+})
+
+app.get('/routines', isLoggedIn, (req, res) => {
+    const trainingType = req.query.trainingType === 'boxing' ? 'boxing' : 'kickboxing'
+    const weekly = 7 * 24 * 60 * 60 * 1000
+    const weeklyNumber = Math.floor((Date.now() - Date.UTC(1970, 0, 5)) / weekly)
+    const week = []
+
+    for (let i = 0; i < weeklyRoutines.length; i++) {
+        const plan = weeklyRoutines[i]
+
+        if (plan.type === 'rest') {
+            week.push({day: plan.day, type: plan.type, routine: null})
+        } else {
+            const options = routines.filter(routine => routine.type === plan.type && (routine.trainingType === trainingType || routine.trainingType === 'both'))
+            const routine = options[(weeklyNumber * 2 + plan.slot) % options.length]
+            week.push({day: plan.day, type: plan.type, routine})
+        }
+    }
+
+    const today = new Date().toLocaleDateString('en-US', {weekday: 'long', timeZone: 'America/New_York'})
+    res.render('weeklyTraining', {week, trainingType, today})
 })
 
 app.get('/analyze', isLoggedIn, (req, res, next) => {

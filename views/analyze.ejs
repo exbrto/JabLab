@@ -1,7 +1,15 @@
 <%- include('partials/header') -%>
 
-<label for="trainingVideo">Choose a training video</label>
+<label for="trainingVideo" class="uploadButton">Choose a training video</label>
 <input type="file" id="trainingVideo" accept="video/*" disabled> <!-- This accept attribute's value only also for a video file to be chosen -->
 
 <%- include('partials/analyzer', {save: true}) -%>
+
+<section class="sessionNotes">
+    <label for="sessionNotes">Add notes for this session</label>
+    <textarea id="sessionNotes" placeholder="Notice any mistakes?" disabled></textarea>
+    <button type="button" id="savedNotes" disabled>Save</button>
+    <p id="notesStatus"></p>
+</section>
+
 <%- include('partials/footer') -%>

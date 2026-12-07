@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="routinesSection">
+    <h2>Weekly Training</h2>
+    <form action="/routines" method="GET">
+        <select name="trainingType">
+            <option value="boxing" <%= trainingType === 'boxing' ? 'selected' : '' %>>Boxing</option>
+            <option value="kickboxing" <%= trainingType === 'kickboxing' ? 'selected' : '' %>>Kickboxing</option>
+        </select>
+        <button type="submit">Show my week</button>
+    </form>
+
+    <% for (let i = 0; i < week.length; i++) { %>
+    <section class="routineCard <%= week[i].day === today ? 'today' : '' %>">
+        <h3><%= week[i].day %></h3>
+        <% if (week[i].routine) { %>
+            <p class="routineType"><%= week[i].type %></p>
+            <h4><%= week[i].routine.name %></h4>
+            <p><%= week[i].routine.rounds.length %> rounds, <%= week[i].routine.roundLength %> sec each, <%= week[i].routine.rest %> sec rest</p>
+            <ol>
+                <% for (let r = 0; r < week[i].routine.rounds.length; r++) { %>
+                <li><%= week[i].routine.rounds[r].join(', ') %></li>
+                <% } %>
+            </ol>
+        <% } else { %>
+            <p>Rest or freestyle</p>
+        <% } %>
+    </section>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>

@@ -15,6 +15,11 @@ const status = document.getElementById('status')
 const sampleVideo = document.getElementById('sampleVideo')
 const saveVideoAnalyzation = document.querySelector('.analyzer').dataset.save === 'true'
 
+const sessionNotes = document.getElementById('sessionNotes')
+const savedNotes = document.getElementById('savedNotes')
+const notesStatus = document.getElementById('notesStatus')
+let savedSessionId = null
+
 // loads mediapipe engine
 const vision = await FilesetResolver.forVisionTasks(
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.2/wasm"
@@ -53,8 +58,21 @@ if (trainingVideo) {trainingVideo.addEventListener('change', () => {
 }
 
 sampleVideo.addEventListener('click', () => {
-    videoPlayer.src = '/videos/sampleVideo.mp4'
+    videoPlayer.src = '/videos/kickboxingSample.mp4'
 })
+
+if (savedNotes) {
+    savedNotes.addEventListener('click', async () => {
+        if (!savedSessionId) return
+
+        const response = await fetch(`/sessions/${savedSessionId}`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({notes: sessionNotes.value})
+        })
+        notesStatus.textContent = response.ok ? 'Your notes were saved' : 'Unable to save your notes'
+    })
+}
 
 const STEP = 1 / 20     // analyzes 20 fps
 let analyzedFrames = []     // saved points for each frame
@@ -85,6 +103,14 @@ async function analyzeVideo() {
     videoPlayer.pause()
     videoPlayer.controls = false
     sampleVideo.disabled = true
+
+    if (sessionNotes) {
+        sessionNotes.value = ''
+        sessionNotes.disabled = true
+        savedNotes.disabled = true
+        notesStatus.textContent = ''
+    }
+
     if (trainingVideo) trainingVideo.disabled = true
 
     try {
@@ -140,8 +166,15 @@ async function analyzeVideo() {
                 })
             })
 
-            if (response.ok) status.textContent += ' | Session has been saved to your history'
-            else status.textContent += ' | Sorry, this session was unable to be saved'
+            if (response.ok) {
+                const data = await response.json()
+                savedSessionId = data.newSession._id
+                sessionNotes.disabled = false
+                savedNotes.disabled = false
+                status.textContent += ' | Session has been saved to your history'
+            } else {
+                status.textContent += ' | Sorry, this session was unable to be saved'
+            }
         }
         if (!replayStarted) {
             replayStarted = true
