@@ -1,9 +1,9 @@
 body{
     margin: 0;
     font-size: 62.5%;
-    background: #131516;
+    background: #f4f1ea;
     min-height: 100vh;
-    color: #f1f2ee;
+    color: #1c1f24;
     font-family: 'Lexend', 'Helvetica', sans-serif;
 }
 h1, h2, h3, h4{
@@ -31,11 +31,11 @@ p, li, label{
 a, button{
     font-family: 'Oswald', 'Helvetica', sans-serif;
     text-transform: uppercase;
-    border: 1px solid #c5f04a;
+    border: 1px solid #1f3a5f;
     border-radius: 10px;
     text-decoration: none;
-    background: #c5f04a;
-    color: #131516;
+    background: #1f3a5f;
+    color: #ffffff;
     padding: 10px 15px;
     font-size: 1rem;
     cursor: pointer;
@@ -49,9 +49,9 @@ button:disabled{
 input, textarea, select{
     font-family: 'Lexend', 'Helvetica', sans-serif;
     font-size: 1rem;
-    background: #131516;
-    color: #f1f2ee;
-    border: 1px solid #364704;
+    background: #f4f1ea;
+    color: #1c1f24;
+    border: 1px solid #ddd6c8;
     border-radius: 10px;
     padding: 10px;
 }
@@ -62,8 +62,8 @@ body > header{
     justify-content: space-between;
     align-items: center;
     padding: .5rem 7.5%;
-    background: #21280d;
-    border-bottom: 2px solid #c5f04a;
+    background: #fbf9f4;
+    border-bottom: 2px solid #1f3a5f;
 }
 body > header section{
     display: flex;
@@ -71,17 +71,17 @@ body > header section{
     gap: 2rem;
 }
 body > header h2{
-    color: #c5f04a;
+    color: #1f3a5f;
 }
 .topLinks{
     background: none;
     border: none;
-    color: #f1f2ee;
+    color: #1c1f24;
     padding: 0;
 }
 .getStarted{
-    background: #c5f04a;
-    color: #131516;
+    background: #1f3a5f;
+    color: #ffffff;
     padding: 10px 15px;
 }
 body > main{
@@ -97,7 +97,7 @@ body > main h1 + p{
     letter-spacing: 0;
     text-transform: none;
     line-height: 1.6;
-    color: #a7ada4;
+    color: #5f6670;
     margin-bottom: 2rem;
 }
 .featureCards{
@@ -109,8 +109,8 @@ body > main h1 + p{
 .featureCard{
     flex: 1 1 30%;
     display: flex;
-    background: #1f2326;
-    border: 2px solid #2a2f33;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
 }
 .featureHeading{
@@ -119,7 +119,7 @@ body > main h1 + p{
     border: none;
 }
 .featureCard p{
-    color: #a7ada4;
+    color: #5f6670;
     padding: 0 1rem;
 }
 .featureCard h4{
@@ -129,16 +129,16 @@ body > main h1 + p{
     width: 40px;
     height: 40px;
     margin: 1rem 0 0 1rem;
-    border: 2px solid #c5f04a;
+    border: 2px solid #1f3a5f;
     border-radius: 10px;
-    color: #c5f04a;
+    color: #1f3a5f;
     font-size: .5rem;
     text-align: center;
 }
 .imgSmall{
     width: 150px;
     min-height: 130px;
-    background: #2a2f33;
+    background: #ddd6c8;
     border-radius: 13px 0 0 13px;
 }
 /* header partial */
@@ -147,15 +147,15 @@ body > main h1 + p{
     align-items: center;
     gap: 2rem;
     padding: .5rem 7.5%;
-    background: #21280d;
-    border-bottom: 2px solid #c5f04a;
+    background: #fbf9f4;
+    border-bottom: 2px solid #1f3a5f;
 }
 .logo{
     font-size: 2rem;
     font-style: italic;
     background: none;
     border: none;
-    color: #c5f04a;
+    color: #1f3a5f;
     padding: 0;
 }
 .parentSection > header nav{
@@ -165,10 +165,10 @@ body > main h1 + p{
 .parentSection > header nav a, .logout{
     background: none;
     border: none;
-    color: #f1f2ee;
+    color: #1c1f24;
 }
 .parentSection > header nav a:hover{
-    background: #698c05;
+    background: #e3e9f1;
     opacity: 1;
 }
 .parentSection > header section{
@@ -186,17 +186,17 @@ body > main h1 + p{
 }
 .userStats section{
     flex: 1;
-    background: #21280d;
-    border: 2px solid #364704;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
     padding: 1rem 1.5rem;
 }
 .userStats h3{
     font-size: 2.8rem;
-    color: #c5f04a;
+    color: #1f3a5f;
 }
 .userStats p{
-    color: #a7ada4;
+    color: #5f6670;
     margin: 0;
 }
 .userSessions{
@@ -209,8 +209,8 @@ body > main h1 + p{
 .recentCard{
     display: flex;
     justify-content: space-between;
-    background: #21280d;
-    border: 2px solid #364704;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
     padding: 0 1.5rem;
     margin-bottom: 5px;
@@ -223,7 +223,7 @@ body > main h1 + p{
 #status{
     font-family: 'Oswald', 'Helvetica', sans-serif;
     text-transform: uppercase;
-    color: #c5f04a;
+    color: #1f3a5f;
 }
 #trainingVideo{
     border: none;
@@ -238,7 +238,7 @@ body > main h1 + p{
     position: relative;
     width: fit-content;
     max-width: 100%;
-    border: 2px solid #c5f04a;
+    border: 2px solid #1f3a5f;
     border-radius: 15px;
     overflow: hidden;
 }
@@ -272,10 +272,10 @@ body > main h1 + p{
     display: inline-block;
     font-family: 'Oswald', 'Helvetica', sans-serif;
     text-transform: uppercase;
-    border: 1px solid #c5f04a;
+    border: 1px solid #1f3a5f;
     border-radius: 10px;
-    background: #c5f04a;
-    color: #131516;
+    background: #1f3a5f;
+    color: #f4f1ea;
     padding: 10px 15px;
     font-size: 1rem;
     margin: 1rem 0;
@@ -287,8 +287,8 @@ body > main h1 + p{
     align-items: center;
     gap: 10px 1.5rem;
     max-width: 900px;
-    background: #21280d;
-    border: 2px solid #364704;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
     padding: 1rem 1.5rem;
     margin-bottom: 5px;
@@ -303,8 +303,8 @@ body > main h1 + p{
     flex: 1 1 60%;
 }
 .trash{
-    background: #ff5c5c;
-    border-color: #ff5c5c;
+    background: #c93c3c;
+    border-color: #c93c3c;
     color: #fff;
 }
 /* weekly training */
@@ -314,18 +314,18 @@ body > main h1 + p{
     margin: 2vh 0 3vh;
 }
 .routineCard{
-    background: #21280d;
-    border: 2px solid #364704;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
     padding: 1rem 1.5rem;
     margin-bottom: 5px;
 }
 .today{
-    border-color: #c5f04a;
+    border-color: #1f3a5f;
 }
 .routineType{
     text-transform: uppercase;
-    color: #c5f04a;
+    color: #1f3a5f;
     margin: 5px 0;
 }
 .routineCard ol{
@@ -336,10 +336,10 @@ body > main h1 + p{
     max-width: 460px;
     margin: 6vh auto;
     padding: 32px 36px;
-    background: #21280d;
-    border: 2px solid #364704;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
     border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
 }
 .container .col-sm-6{
     width: 100%;
@@ -351,7 +351,7 @@ body > main h1 + p{
     font-size: 32px;
     text-align: center;
     margin: 0 0 24px;
-    color: #c5f04a;
+    color: #1f3a5f;
 }
 .container .loginInfo{
     font-size: 16px;
@@ -364,8 +364,8 @@ body > main h1 + p{
     font-size: 16px;
 }
 .container .form-control:focus{
-    border-color: #c5f04a;
-    box-shadow: 0 0 0 3px #364704;
+    border-color: #1f3a5f;
+    box-shadow: 0 0 0 3px #ddd6c8;
 }
 .container button{
     width: 100%;
@@ -375,7 +375,7 @@ body > main h1 + p{
 }
 .container hr{
     border: none;
-    border-top: 1px solid #364704;
+    border-top: 1px solid #ddd6c8;
     margin: 24px 0 16px;
 }
 .container p{
@@ -386,7 +386,7 @@ body > main h1 + p{
     background: none;
     border: none;
     padding: 0;
-    color: #c5f04a;
+    color: #1f3a5f;
     text-decoration: underline;
 }
 /* tablets */
