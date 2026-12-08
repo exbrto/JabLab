@@ -55,7 +55,11 @@ input, textarea, select{
     border-radius: 10px;
     padding: 10px;
 }
-
+hr{
+    border: none;
+    border-top: 1.5px solid #ddd6c8;
+    margin: 6vh 7.5%;
+}
 /* landing page */
 body > header{
     display: flex;
@@ -121,6 +125,7 @@ body > main h1 + p{
     background: #fbf9f4;
     border: 2px solid #ddd6c8;
     border-radius: 15px;
+    min-height: 140px;
 }
 .featureHeading{
     flex-basis: 100%;
@@ -135,20 +140,32 @@ body > main h1 + p{
     padding: 1rem 1rem 0;
 }
 .svg{
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     margin: 1rem 0 0 1rem;
     border: 2px solid #1f3a5f;
     border-radius: 10px;
-    color: #1f3a5f;
-    font-size: .5rem;
+}
+#about{
+    max-width: 75%;
+    margin: 0 auto;
+    padding: 3vh 0 6vh;
     text-align: center;
 }
-.imgSmall{
-    width: 150px;
-    min-height: 130px;
-    background: #ddd6c8;
-    border-radius: 13px 0 0 13px;
+#about h3{
+    font-size: 2.1rem;
+}
+#aboutCard{
+    margin-top: 1rem;
+    padding: 1rem 2rem;
+    background: #fbf9f4;
+    border: 2px solid #ddd6c8;
+    border-radius: 15px;
+}
+#about p{
+    color: #5f6670;
+    line-height: 1.6;
+    font-size: 1.2rem;
 }
 /* header partial */
 .parentSection > header{
@@ -421,6 +438,10 @@ body > main h1 + p{
         padding-left: 5%;
         padding-right: 5%;
     }
+    body > header section{
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
     h1{
         font-size: 3rem;
     }
@@ -435,5 +456,17 @@ body > main h1 + p{
     .container{
         margin: 4vh 5%;
         padding: 24px 20px;
+    }
+    hr{
+        margin: 4vh 5%;
+    }
+    #about{
+        max-width: 90%;
+    }
+    #about h3{
+        font-size: 1.6rem;
+    }
+    #about p{
+        font-size: 1rem;
     }
 }
