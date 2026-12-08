@@ -4,7 +4,7 @@
 import {Strategy as LocalStrategy} from 'passport-local';
 
 // load up the user model
-import User from '../models/user.js';
+import User from '../models/User.js';
 
 // expose this function to our app using module.exports
 export default function(passport) {

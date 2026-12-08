@@ -11,6 +11,7 @@ const videoPlayer = document.getElementById('videoPlayer')
 const skelly = document.getElementById('skeleton')
 const ctx = skelly.getContext('2d')
 
+const videoDiv = document.querySelector('.videoDiv')
 const status = document.getElementById('status')
 const sampleVideo = document.getElementById('sampleVideo')
 const saveVideoAnalyzation = document.querySelector('.analyzer').dataset.save === 'true'
@@ -58,6 +59,7 @@ if (trainingVideo) {trainingVideo.addEventListener('change', () => {
 }
 
 sampleVideo.addEventListener('click', () => {
+    videoDiv.hidden = false
     videoPlayer.src = '/videos/kickboxingSample.mp4'
 })
 

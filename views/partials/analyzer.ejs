@@ -3,7 +3,7 @@
     <p id="status">Loading...</p>
     <button type="button" id="sampleVideo" disabled>sample video</button>
 
-    <div class="videoDiv">
+    <div class="videoDiv" <%= save ? '' : 'hidden' %> >
         <video src="" id="videoPlayer" controls playsinline></video> <!-- keeps the video from opening fullscreen -->
         <canvas id="skeleton"></canvas>
     </div>

@@ -16,6 +16,8 @@ import flash from 'connect-flash'
 
 import configurePassport from './config/passport.js'
 
+import User from './models/User.js'
+
 const app = express();
 
 configurePassport(passport)
@@ -75,6 +77,27 @@ app.get('/logout', (req, res) => {
     req.logout(() => {
         res.redirect('/')
     })
+})
+
+app.get('/guest', async (req, res, next) => {
+    try {
+        let guest = await User.findOne({'local.email': 'guestUser@jablab.com'})
+
+        if (!guest) {
+            guest = new User()
+            guest.local.email = 'guestUser@jablab.com'
+            guest.local.password = guest.generateHash(crypto.randomUUID())
+            await guest.save()
+        }
+
+        req.login(guest, (error) => {
+            if (error) return next(error)
+            res.redirect('/dashboard')
+        })
+    } catch (error) {
+        console.log('Guest login has failed', error)
+        next(error)
+    }
 })
 
 app.get('/dashboard', isLoggedIn, async (req, res, next) => {

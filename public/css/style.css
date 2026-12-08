@@ -79,8 +79,17 @@ body > header h2{
     color: #1c1f24;
     padding: 0;
 }
+.loginButton{
+    border: 2px solid #1f3a5f;
+    padding: 10px 15px;
+}
 .getStarted{
     background: #1f3a5f;
+    color: #ffffff;
+    padding: 10px 15px;
+}
+.guestButton{
+    background: #305b96;
     color: #ffffff;
     padding: 10px 15px;
 }
