@@ -68,6 +68,10 @@ hr{
     border-top: 1.5px solid #ddd6c8;
     margin: 6vh 7.5%;
 }
+.logoImg{
+    height: .81em;
+    margin-right: 8px;
+}
 /* landing page */
 body > header{
     display: flex;
