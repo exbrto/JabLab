@@ -503,4 +503,7 @@ body > main h1 + p{
     #about p{
         font-size: 1rem;
     }
+    .clickHere{
+        width: 50px;
+    }
 }
