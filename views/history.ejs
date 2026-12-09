@@ -28,6 +28,7 @@
         <p>Punches <%= sessions[i].punches %> Kicks <%= sessions[i].kicks %></p>
         <p>Session Duration <%= sessions[i].duration %>s</p>
         <p>Top mistake <%= sessions[i].mistakes %></p>
+        <p>Guard dropped <%= sessions[i].guardDrops %> times, slow return to guard <%= sessions[i].slowReturn %> times</p>
 
         <input type="text" id="notes-<%= sessions[i]._id %>" value="<%= sessions[i].notes %>">
         <button type="button" class="editSave" data-edit-save-id="<%= sessions[i]._id %>">Save Notes</button>

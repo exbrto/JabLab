@@ -158,7 +158,7 @@ async function analyzeVideo() {
         const first = analyzedFrames[0]
         drawPose(first?.landmarks || null, first?.guardUp ?? null)
         const sessionStats = sessionScore(punchTracker)
-        status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake}`
+        status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake} | Guard drops: ${sessionStats.guardDrops} | Slow returns: ${sessionStats.slowReturn}`
 
         if (saveVideoAnalyzation) {
             // saves this sessions results to users history
