@@ -14,6 +14,7 @@ const ctx = skelly.getContext('2d')
 const videoDiv = document.querySelector('.videoDiv')
 const status = document.getElementById('status')
 const sampleVideo = document.getElementById('sampleVideo')
+const clickHere = document.querySelector('.clickHere')
 const saveVideoAnalyzation = document.querySelector('.analyzer').dataset.save === 'true'
 
 const sessionNotes = document.getElementById('sessionNotes')
@@ -39,7 +40,7 @@ const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
 })
 
 // message appears for the user once the model is ready
-status.textContent = trainingVideo ? 'Choose your training video' : 'Try it out with the sample video below'
+status.textContent = trainingVideo ? 'Choose your training video' : 'Try it out with a sample video'
 
 if (trainingVideo) trainingVideo.disabled = false
 sampleVideo.disabled = false
@@ -58,9 +59,17 @@ if (trainingVideo) {trainingVideo.addEventListener('change', () => {
 })
 }
 
-sampleVideo.addEventListener('click', () => {
-    videoDiv.hidden = false
-    videoPlayer.src = '/videos/kickboxingSample.mp4'
+function videoSelect() {
+    if (clickHere) clickHere.hidden = true
+    videoPlayer.src = sampleVideo.value
+}
+
+sampleVideo.addEventListener('change', videoSelect)
+
+videoDiv.addEventListener('click', () => {
+    if (!saveVideoAnalyzation && !videoPlayer.currentSrc && !sampleVideo.disabled) {
+        videoSelect()
+    }
 })
 
 if (savedNotes) {

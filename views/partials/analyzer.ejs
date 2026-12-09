@@ -1,10 +1,22 @@
 <section class="analyzer" data-save="<%= save %>">
     
     <p id="status">Loading...</p>
-    <button type="button" id="sampleVideo" disabled>sample video</button>
 
-    <div class="videoDiv" <%= save ? '' : 'hidden' %> >
-        <video src="" id="videoPlayer" controls playsinline></video> <!-- keeps the video from opening fullscreen -->
+    <select id="sampleVideo" disabled>
+        <option value="/videos/kickboxingSample.mp4">Kickboxing</option>
+        <option value="/videos/boxingSample.mp4">Boxing</option>
+        <option value="/videos/kickboxingSample2.mp4">Kickboxing 2</option>
+    </select>
+
+    <% if (!save) { %>
+        <span class="clickHere">
+            <p class="videoOption">Select a video or click below</p>
+            <img src="/images/arrow.svg" alt="">
+        </span>
+    <% } %>
+
+    <div class="videoDiv">
+        <video src="" id="videoPlayer" controls playsinline poster="<%= save ? '' : '/images/stillimg.jpg' %>"></video> <!-- keeps the video from opening fullscreen -->
         <canvas id="skeleton"></canvas>
     </div>
 </section>
