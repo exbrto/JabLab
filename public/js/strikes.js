@@ -1,10 +1,7 @@
-// the straight line distance in pixels between points
 export function distance(a,b) {
     return Math.hypot(a.x - b.x, a.y - b.y)
 }
 
-// middle point angle(b) between a and c
-// tell whether an arm is straight or bent/whether a leg is straight or bent
 export function angle(a, b, c) {
     const ab = Math.atan2(a.y - b.y, a.x - b.x)
     const cb = Math.atan2(c.y - b.y, c.x - b.x)
@@ -15,7 +12,6 @@ export function angle(a, b, c) {
 
 }
 
-// converts mediapipes points to pixels and names ones I use
 export function skellyDots(landmarks, width, height) {
     const toPixels = (dot) => ({
         x: dot.x * width,
@@ -42,10 +38,8 @@ export function skellyDots(landmarks, width, height) {
 }
 
 const minVisibility = 0.25
-const chestLine = 0.45  // the guard line is at 45% of torso's length below shoulders
+const chestLine = 0.45 
 
-// shoulderMid is starting point for chest line, hipMid is reference for the kick height
-// torsoLength makes everything scale with body size
 function torso(dots) {
     const {leftShoulder, rightShoulder, leftHip, rightHip} = dots
 
@@ -56,55 +50,45 @@ function torso(dots) {
     return {shoulderMid, hipMid, torsoLength}
 }
 
-// check to make sure that mediapipe is detecting a person and not something in the background
 export function humansOnly(dots) {
     const core = [dots.leftShoulder, dots.rightShoulder, dots.leftHip, dots.rightHip]
     const averageVisibility = core.reduce((acc, val) => acc + val.visibility, 0) / core.length
     return averageVisibility > 0.6
 }
 
-// return the y-axis position of my guard line, (guard is up if smaller than returned number)
 function chestLevel(dots) {
     const {shoulderMid, torsoLength} = torso(dots)
     return shoulderMid.y + torsoLength * chestLine
 }
 
-// check arm or arms if they aren't punching
 export function guardCheck(dots, armsExtended) {
-    // treats nothing passed in as arms not punching 
+
     if (!armsExtended) armsExtended = {left: false, right: false}
 
     const {leftWrist, rightWrist} = dots
 
-    // if arm isn't punching check it otherwise, it's supposed to be away from your face/body
     const checkLeft = !armsExtended.left
     const checkRight = !armsExtended.right
 
-    // returns null when hand is too hard to see
-    // so somethign blurry doesn't count as the guard dropping
     if (checkLeft && leftWrist.visibility < minVisibility) return null
     if (checkRight && rightWrist.visibility < minVisibility) return null
 
     const chestLevelY = chestLevel(dots)
 
-    // a hand passses if it is punching or if it's above the chestline
     const leftHandUp = !checkLeft || leftWrist.y < chestLevelY
     const rightHandUp = !checkRight || rightWrist.y < chestLevelY
 
-    // a guard is up only if both hands are up
     return leftHandUp && rightHandUp
 
 }
 
-//
-const punch = 145   // punching arm must go past 145 degrees to count as a punch
-const guard = 110   // then bend back below 110 deg before counting again
-const punchReturned = 10 // punch has 10 fframes to get back to chestline before it counts as a slow punch
-const frameGlitch = 3   // if guard is down 3 frames in a row count it, if less count it as a mistake from mediapipe
+const punch = 145
+const guard = 110 
+const punchReturned = 10 
+const frameGlitch = 3 
 
-// each new video starts at 0
 export function punchesTracker() {
-    // everything the app needs across frames
+
     return {
         left: {state: 'in', returning: 0},
         right: {state: 'in', returning: 0},
@@ -130,17 +114,14 @@ export function updatePunches(tracker, dots, kicking) {
     ]
 
     for (const arm of arms) {
-        if (arm.wrist.visibility < minVisibility) continue  // if wrist is barely visible then skip
+        if (arm.wrist.visibility < minVisibility) continue 
         
         const hand = tracker[arm.side]
         const elbowAngle = angle(arm.shoulder, arm.elbow, arm.wrist)
 
-        const armOut = Math.abs(arm.wrist.x - arm.shoulder.x)   // how far the wrist is from the shoulder
-        const armDown = arm.wrist.y - arm.shoulder.y     // how far the wrist is below the shoulder
+        const armOut = Math.abs(arm.wrist.x - arm.shoulder.x) 
+        const armDown = arm.wrist.y - arm.shoulder.y   
 
-        // if all four are true, then a punch will count. the arm was in guard
-        // while a kick is happening, arm swinging won't be counted as a punch
-        // arms reaches out more than hanging down
         if (hand.state === 'in' && !kicking && elbowAngle > punch && armOut > armDown) {
             hand.state = 'out'
             tracker.punches++
@@ -149,8 +130,6 @@ export function updatePunches(tracker, dots, kicking) {
             hand.returning = punchReturned
         }
 
-        // checks if wrist is back above chest line each frame
-        // also checks if punch was slow to return or mid punch
         if (hand.returning > 0) {
             if (arm.wrist.y < chestLevelY) {
                 tracker.returnedToGuard++
@@ -166,13 +145,12 @@ export function updatePunches(tracker, dots, kicking) {
 
 }
  
-const kickHeight = 0.6  // kick counts when the ankle comes within 60% torsos length below the hip
-const kickDown = 1.0    // kick ends when both ankles drop below the length of the torso
-const straightKick = 120    // knee angle over 120 deg to count as a kick
-const kickSettle = 6    // wait 6 frames after counting a kick before counting again, so kicks don't count twice
+const kickHeight = 0.6  
+const kickDown = 1.0   
+const straightKick = 120   
+const kickSettle = 6   
 
- 
-// counts kciks
+
 export function updateKicks(tracker, dots) {
     const {hipMid, torsoLength} = torso(dots)
 
@@ -181,8 +159,8 @@ export function updateKicks(tracker, dots) {
         {hip: dots.rightHip, knee: dots.rightKnee, ankle: dots.rightAnkle}
     ]
 
-    let legRaised = false   // becomes true if either leg is high enough and straight
-    let legsDown = true     // becomes false if either ankle is still up
+    let legRaised = false  
+    let legsDown = true  
 
     for (const leg of legs) {
         if (leg.ankle.visibility < minVisibility) continue  //
@@ -199,11 +177,10 @@ export function updateKicks(tracker, dots) {
 
     }
 
-    // leg down then raised counts as a kick
     if (tracker.kickingState === 'down' && tracker.kickSettling === 0 && legRaised) {
         tracker.kickingState = 'up'
         tracker.kicks++
-    } else if (tracker.kickingState === 'up' && legsDown) { // after kick comes down, start 6 frame waiting period
+    } else if (tracker.kickingState === 'up' && legsDown) { 
         tracker.kickingState = 'down'
         tracker.kickSettling = kickSettle
         return true
@@ -220,7 +197,7 @@ export function updateKicks(tracker, dots) {
 }
 
 export function updateGuard(tracker, guardUp) {
-    // frame without reliable data aren't counted
+
     if (guardUp === null) return
     tracker.guardCheckedFrames++
 
@@ -230,21 +207,18 @@ export function updateGuard(tracker, guardUp) {
         return
     }
 
-    // guard drop counts when it counts to 3 (guardDownFrames is equal to frameGlitch)
     tracker.guardDownFrames++
     if (tracker.guardDownFrames === frameGlitch) tracker.guardDrops++
 }
 
-// gets final results for video of training session
 export function sessionScore(tracker) {
-    // how many punches got graded for coming back
+
     const returnGraded = tracker.returnedToGuard + tracker.slowReturn
-    // percentage of punches that returnf to guard
+
     const returnScore = returnGraded ? tracker.returnedToGuard / returnGraded : 1
 
     const guardScore = tracker.guardCheckedFrames ? tracker.guardUpFrames / tracker.guardCheckedFrames : 1
 
-    // average og guard and return scores, as a 0-100 score
     const ringIQ = Math.round((guardScore * 0.5 + returnScore * 0.5) * 100)
 
     const mistakes = {
@@ -252,7 +226,6 @@ export function sessionScore(tracker) {
         'slow return to guard': tracker.slowReturn
     }
 
-    // starts with no mistakes made
     let topMistake = 'none'
     let most = 0
 
@@ -263,7 +236,6 @@ export function sessionScore(tracker) {
         }
     }
 
-    // final session results
     return {
         punches: tracker.punches,
         kicks: tracker.kicks,

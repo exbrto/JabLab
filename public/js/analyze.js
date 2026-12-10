@@ -27,7 +27,6 @@ const vision = await FilesetResolver.forVisionTasks(
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.2/wasm"
 )
 
-// creates the pose detector
 const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
     baseOptions: {
         modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
@@ -35,11 +34,10 @@ const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
     },
     runningMode: "VIDEO",
     numPoses: 1,
-    minPoseDetectionConfidence: 0.7,    // how sure it has to be to track a person, default is 0.5
+    minPoseDetectionConfidence: 0.7,
     minPosePresenceConfidence: 0.7  // how sure it has to stay that a person is still in frame
 })
 
-// message appears for the user once the model is ready
 status.textContent = trainingVideo ? 'Choose your training video' : 'Try it out with a sample video'
 
 if (trainingVideo) trainingVideo.disabled = false
@@ -47,14 +45,13 @@ sampleVideo.disabled = false
 
 const drawingUtils = new DrawingUtils(ctx)
 
-// run whenever the user slects a video
 if (trainingVideo) {trainingVideo.addEventListener('change', () => {
 
-    const file = trainingVideo.files[0] // only selects the first file
-    if (!file) return   // if no file is selected, it doesn't run
+    const file = trainingVideo.files[0] 
+    if (!file) return 
 
-    const videoURL = URL.createObjectURL(file) // creates a temp url, <video> needs a video to play from
-    videoPlayer.src = videoURL  // video src plays from the temp url createed above
+    const videoURL = URL.createObjectURL(file) 
+    videoPlayer.src = videoURL 
 
 })
 }
@@ -85,8 +82,8 @@ if (savedNotes) {
     })
 }
 
-const STEP = 1 / 20     // analyzes 20 fps
-let analyzedFrames = []     // saved points for each frame
+const STEP = 1 / 20
+let analyzedFrames = [] 
 let frameTimestamp = 0
 let replayStarted = false
 
@@ -108,7 +105,6 @@ function seekTo(time) {
     })
 }
 
-// goes through the video frame by frame and saves the dots
 async function analyzeVideo() {
     analyzedFrames = []
     videoPlayer.pause()
@@ -144,7 +140,7 @@ async function analyzeVideo() {
                     const armsExtended = updatePunches(punchTracker, dots, kicking)
                     
                     guardUp = kicking ? null : guardCheck(dots, armsExtended)
-                    updateGuard(punchTracker, guardUp) // counts when guard drops
+                    updateGuard(punchTracker, guardUp)
                 }
             }
 
@@ -161,7 +157,6 @@ async function analyzeVideo() {
         status.textContent = `Punches: ${sessionStats.punches} | Kicks: ${sessionStats.kicks} | RingIQ: ${sessionStats.ringIQ} | Top Mistake: ${sessionStats.topMistake} | Guard drops: ${sessionStats.guardDrops} | Slow returns: ${sessionStats.slowReturn}`
 
         if (saveVideoAnalyzation) {
-            // saves this sessions results to users history
             const response = await fetch('/sessions', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
